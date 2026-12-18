@@ -20,7 +20,7 @@ def main(config):
 
   # Display an error if the clock isn't updated for a while
   generated_at = int(DATA["timestamp"])
-  error_minutes = 1
+  error_minutes = 7
   error_start = generated_at + error_minutes * 60
   error_end = error_start + 20 * 60 * 60
   if now.unix >= error_start and now.unix < error_end:
