@@ -6,14 +6,16 @@ load("math.star", "math")
 DATA = <%= data_as_starlark_dict %>
 
 def main(config):
-  french = True
-  color = "#c7cafe"
-  countdown_event = days_until_event(2026, 12, 25, timezone, french, "NOEL")
-  countdown_colour = "#58BB0B"
-  # countdown_event = False
-  # countdown_colour = "#BF40BF"
-
   timezone = config.get("timezone") or "America/New_York"
+  french = True
+  # countdown_event = False
+  countdown_event = days_until_event(2026, 12, 25, timezone, french, "NOEL")
+
+  colour_primary = "#c7cafe"
+  colour_countdown = "#58BB0B"
+  # colour_countdown = "#BF40BF"
+  colour_temp = "#ffffff"
+
   now = time.now().in_location(timezone)
   rows = [render.Box(height = 2)]
   if french:
@@ -26,14 +28,14 @@ def main(config):
       render.Text(
         content = lines[0].strip().capitalize(),
         font = "tb-8",
-        color = color,
+        color = colour_primary,
       ),
     )
     rows.append(
       render.Text(
         content = lines[1],
         font = "tb-8",
-        color = color,
+        color = colour_primary,
       ),
     )
 
@@ -49,7 +51,7 @@ def main(config):
         child = render.Text(
           content = line.capitalize(),
           font = "tb-8",
-          color = color,
+          color = colour_primary,
         ),
       ),
     )
@@ -58,7 +60,7 @@ def main(config):
     render.Text(
           content = formatted_temperature(DATA["temperature"]),
           font = "tb-8",
-          color = "#ffffff"
+          color = colour_temp
     )
   ]
 
@@ -76,7 +78,7 @@ def main(config):
       render.Text(
         content = countdown_event,
         font = "tb-8",
-        color = countdown_colour
+        color = colour_countdown
       )
     )
 
