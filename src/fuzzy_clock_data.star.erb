@@ -6,17 +6,23 @@ load("math.star", "math")
 DATA = <%= data_as_starlark_dict %>
 
 def main(config):
-  timezone = DATA["timezone"]
+  ## Configuration
+
+  timezone = DATA["timezone"] # must be present
   now = time.now().in_location(timezone)
   french = True
   # countdown_event = False
   countdown_event = days_until_event(2026, 12, 25, timezone, french, "NOEL")
+  bottom_row_text = None
 
   # colour_primary = "#c7cafe"
   colour_primary = "#58BB0B"
   colour_countdown = "#b40000"
   # colour_countdown = "#BF40BF"
+  colour_bottom_row_text = "#ffffff"
   colour_temp = "#ffffff"
+
+  ## Implementation
 
   # Display an error if the clock isn't updated for a while
   generated_at = int(DATA["timestamp"])
@@ -82,14 +88,14 @@ def main(config):
     )
   ]
 
-  ## Add custom things here
-  # bottom_row_items.append(
-  #   render.Text(
-  #     content = "TODO.rb",
-  #     font = "tb-8",
-  #     color = "#ffffff"
-  #   )
-  # )
+  if bottom_row_text:
+    bottom_row_items.append(
+      render.Text(
+        content = bottom_row_text,
+        font = "tb-8",
+        color = colour_bottom_row_text
+      )
+    )
 
   if countdown_event:
     bottom_row_items.append(
