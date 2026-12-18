@@ -6,7 +6,8 @@ load("math.star", "math")
 DATA = <%= data_as_starlark_dict %>
 
 def main(config):
-  timezone = config.get("timezone") or "America/New_York"
+  timezone = DATA["timezone"]
+  now = time.now().in_location(timezone)
   french = True
   # countdown_event = False
   countdown_event = days_until_event(2026, 12, 25, timezone, french, "NOEL")
@@ -17,7 +18,23 @@ def main(config):
   # colour_countdown = "#BF40BF"
   colour_temp = "#ffffff"
 
-  now = time.now().in_location(timezone)
+  # Display an error if the clock isn't updated for a while
+  generated_at = int(DATA["timestamp"])
+  error_minutes = 7
+  error_start = generated_at + error_minutes * 60
+  error_end = error_start + 20 * 60 * 60
+  if now.unix >= error_start and now.unix < error_end:
+    return render.Root(
+      child = render.Box(
+        padding = 0,
+        child = render.Text(
+          content = "Error!",
+          font = "tb-8",
+          color = "#ffffff",
+        ),
+      ),
+    )
+
   rows = [render.Box(height = 2)]
   if french:
     lines = fuzzy_time_lines_fr(now)

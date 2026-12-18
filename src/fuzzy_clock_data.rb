@@ -74,6 +74,11 @@ cache.value("temperature", expires_in: 15.minutes) do
   weather_response.main.temp.round.to_s
 end
 
+# timezone is required, and this generated time allows showing an error state for stale clock
+timezone = "America/Toronto"
+cache.data["timezone"] = timezone
+cache.data["timestamp"] = Time.now.in_time_zone(timezone).to_i.to_s
+
 # Write the file with the data
 writer = StarlarkFileWriter.new
 puts "Writing '#{ writer.output_filename }' with DATA = #{cache.data}"
