@@ -9,7 +9,7 @@ if [[ $OSTYPE == 'darwin'* ]]; then
     PIXLET_BINARY="pixlet_darwin_amd64"
   fi
 
-elif grep -q Ubuntu /etc/issue; then
+elif uname -a | grep -ie "x86_64.*linux" >/dev/null; then
   PIXLET_BINARY="pixlet_linux_amd64"
 
 elif grep -q Raspbian /etc/issue; then # uname -m == armv7l
