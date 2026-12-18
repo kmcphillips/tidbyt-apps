@@ -6,10 +6,15 @@ load("math.star", "math")
 DATA = <%= data_as_starlark_dict %>
 
 def main(config):
-  timezone = config.get("timezone") or "America/New_York"
   french = True
-  now = time.now().in_location(timezone)
   color = "#c7cafe"
+  countdown_event = days_until_event(2026, 12, 25, timezone, french, "NOEL")
+  countdown_colour = "#58BB0B"
+  # countdown_event = False
+  # countdown_colour = "#BF40BF"
+
+  timezone = config.get("timezone") or "America/New_York"
+  now = time.now().in_location(timezone)
   rows = [render.Box(height = 2)]
   if french:
     lines = fuzzy_time_lines_fr(now)
@@ -65,11 +70,6 @@ def main(config):
   #     color = "#ffffff"
   #   )
   # )
-
-  countdown_event = days_until_event(2026, 12, 25, timezone, french, "NOEL")
-  countdown_colour = "#58BB0B"
-  # countdown_event = False
-  # countdown_colour = "#BF40BF"
 
   if countdown_event:
     bottom_row_items.append(
