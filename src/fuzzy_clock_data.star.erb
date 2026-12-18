@@ -66,14 +66,17 @@ def main(config):
   #   )
   # )
 
-  birthday = days_until_event(2026, 12, 25, timezone, french, "NOEL")
-  # birthday = False
-  if birthday:
+  countdown_event = days_until_event(2026, 12, 25, timezone, french, "NOEL")
+  countdown_colour = "#58BB0B"
+  # countdown_event = False
+  # countdown_colour = "#BF40BF"
+
+  if countdown_event:
     bottom_row_items.append(
       render.Text(
-        content = birthday,
+        content = countdown_event,
         font = "tb-8",
-        color = "#BF40BF"
+        color = countdown_colour
       )
     )
 
